@@ -1,0 +1,6 @@
+*.key
+*.pem
+*.pub
+.env
+*.log
+.DS_Store
