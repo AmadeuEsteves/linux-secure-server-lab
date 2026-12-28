@@ -1,0 +1,23 @@
+[Unit]
+Description=Backend API Lab Service (Isolated)
+After=network.target
+
+[Service]
+Type=simple
+User=appservice
+Group=appservice
+WorkingDirectory=/opt/backend-api
+ExecStart=/usr/bin/python3 /opt/backend-api/server.py
+
+# Resiliência: reinicia automaticamente se falhar
+Restart=always
+RestartSec=5
+
+# Hardening do processo (Sandboxing systemd)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
