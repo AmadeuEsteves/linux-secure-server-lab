@@ -88,21 +88,21 @@ linux-secure-server-lab/
 
 ##  Roadmap de Implementação
 
-- [ ] **Fase 0: Provisionamento Base**
+- [x] **Fase 0: Provisionamento Base**
   - Criação da VM no VirtualBox (4GB RAM, 2 vCPUs, Disco Dinâmico) e atualização inicial de pacotes.
-- [ ] **Fase 1: Hardening de Acesso e Rede**
+- [x] **Fase 1: Hardening de Acesso e Rede**
   - Configuração de servidor OpenSSH com autenticação exclusiva por chaves (`Ed25519`).
   - Bloqueio de login direto como `root` (`PermitRootLogin no`).
   - Configuração de Firewall (`UFW`) com política padrão `deny incoming`.
   - Proteção contra força bruta com `Fail2Ban`.
-- [ ] **Fase 2: Gerenciamento de Serviços e Privilégios**
+- [x] **Fase 2: Gerenciamento de Serviços e Privilégios**
   - Criação de usuários de sistema sem shell (`/usr/sbin/nologin`) para execução das aplicações.
   - Configuração de daemons com `systemd` (restart automático, limites de recursos e logs via `journalctl`).
-- [ ] **Fase 3: Proxy Reverso e Segurança de Tráfego**
+- [x] **Fase 3: Proxy Reverso e Segurança de Tráfego**
   - Configuração do Nginx como Proxy Reverso ocultando as portas internas das aplicações.
   - Implementação de certificados SSL/TLS e cabeçalhos de segurança HTTP (HSTS, X-Frame-Options).
   - Simulação de *Load Balancing* entre múltiplas instâncias.
-- [ ] **Fase 4: Isolamento com Contêineres e Automação**
+- [x] **Fase 4: Isolamento com Contêineres e Automação**
   - Segregação de redes Docker (`frontend` vs `backend`) impedindo acesso externo ao banco de dados.
   - Consolidação dos comandos em scripts Bash idempotentes.
 

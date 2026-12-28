@@ -1,0 +1,51 @@
+services:
+  api-service:
+    image: python:3.12-slim
+    container_name: lab-api-container
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    command: >
+      python -c "from http.server import BaseHTTPRequestHandler, HTTPServer;
+      import json;
+      H = type('H', (BaseHTTPRequestHandler,), {'do_GET': lambda s: (s.send_response(200), s.send_header('Content-type','application/json'), s.end_headers(), s.wfile.write(json.dumps({'status':'ok','layer':'containerized-api'}).encode()))});
+      HTTPServer(('0.0.0.0', 8000), H).serve_forever()"
+    ports:
+      - "127.0.0.1:8082:8000"
+    networks:
+      - frontend_net
+      - backend_net
+    depends_on:
+      - db
+      - cache
+
+  db:
+    image: postgres:16-alpine
+    container_name: lab-postgres-db
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend_net
+
+  cache:
+    image: redis:7-alpine
+    container_name: lab-redis-cache
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    networks:
+      - backend_net
+
+volumes:
+  postgres_data:
+
+networks:
+  frontend_net:
+    driver: bridge
+  backend_net:
+    driver: bridge
+    internal: true
